@@ -1,0 +1,359 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================================
+   CSS CUSTOM PROPERTIES
+================================ */
+:root {
+  --cream: #FAF7F0;
+  --cream-dark: #F2EDE0;
+  --green-deep: #1E3A0F;
+  --green-mid: #2D5A16;
+  --green-fresh: #4A8C28;
+  --green-light: #A8CC7A;
+  --green-pale: #DFF0C8;
+  --amber: #D4831A;
+  --amber-light: #F2C06E;
+  --amber-pale: #FDF3DC;
+  --terra: #8B3A1A;
+  --brown: #3D2008;
+  --muted: #7A6E5F;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+
+  --shadow-card: 0 4px 24px rgba(30,58,15,0.08);
+  --shadow-hover: 0 16px 48px rgba(30,58,15,0.14);
+  --shadow-scan: 0 24px 64px rgba(30,58,15,0.12);
+}
+
+/* ================================
+   BASE RESET
+================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background-color: var(--cream);
+  color: var(--brown);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ================================
+   CUSTOM SCROLLBAR
+================================ */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--green-light);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--green-fresh);
+}
+
+/* ================================
+   TYPOGRAPHY
+================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--green-deep);
+}
+
+h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
+h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+
+/* ================================
+   UTILITY CLASSES
+================================ */
+@layer utilities {
+  .font-serif {
+    font-family: 'Playfair Display', serif;
+  }
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .text-muted {
+    color: var(--muted);
+  }
+  .text-green-deep {
+    color: var(--green-deep);
+  }
+  .bg-cream {
+    background-color: var(--cream);
+  }
+  .bg-cream-dark {
+    background-color: var(--cream-dark);
+  }
+}
+
+/* ================================
+   COMPONENTS
+================================ */
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full
+           bg-green-deep text-cream font-medium text-sm
+           transition-all duration-300 hover:-translate-y-0.5
+           hover:shadow-card-hover hover:bg-green-mid
+           active:scale-95 select-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full
+           bg-transparent text-green-deep font-medium text-sm
+           border border-green-light transition-all duration-200
+           hover:bg-green-pale hover:border-green-fresh
+           active:scale-95 select-none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl
+           bg-transparent text-brown-muted font-medium text-sm
+           transition-all duration-200 hover:bg-cream-dark
+           hover:text-green-deep active:scale-95 select-none;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-3xl p-6 shadow-card
+           border border-green-fresh/10
+           transition-all duration-300 hover:shadow-card-hover;
+  }
+
+  .card-interactive {
+    @apply card cursor-pointer hover:-translate-y-1.5;
+  }
+
+  /* Badges */
+  .badge-fresh {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full
+           bg-green-pale text-green-mid text-xs font-semibold;
+  }
+
+  .badge-medium {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full
+           bg-amber-pale text-amber-fresh text-xs font-semibold;
+  }
+
+  .badge-spoiled {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full
+           bg-red-50 text-red-700 text-xs font-semibold;
+  }
+
+  /* Section tags */
+  .section-tag {
+    @apply flex items-center gap-2 text-green-fresh
+           text-xs font-semibold tracking-widest uppercase;
+  }
+  .section-tag::before {
+    content: '';
+    @apply block w-6 h-0.5 bg-green-fresh;
+  }
+
+  /* Input/Upload area */
+  .upload-zone {
+    @apply relative flex flex-col items-center justify-center
+           w-full min-h-[280px] rounded-3xl
+           border-2 border-dashed border-green-light
+           bg-green-pale/20 transition-all duration-300
+           cursor-pointer hover:border-green-fresh hover:bg-green-pale/40;
+  }
+
+  .upload-zone.drag-over {
+    @apply border-green-fresh bg-green-pale/60 scale-[1.01];
+  }
+
+  /* Progress/Confidence bar */
+  .confidence-track {
+    @apply h-2 bg-cream-dark rounded-full overflow-hidden;
+  }
+
+  .confidence-fill-fresh {
+    @apply h-full bg-gradient-to-r from-green-fresh to-green-light rounded-full
+           transition-all duration-700 ease-out;
+  }
+
+  .confidence-fill-medium {
+    @apply h-full bg-gradient-to-r from-amber-fresh to-amber-light rounded-full
+           transition-all duration-700 ease-out;
+  }
+
+  .confidence-fill-spoiled {
+    @apply h-full bg-gradient-to-r from-red-600 to-red-400 rounded-full
+           transition-all duration-700 ease-out;
+  }
+
+  /* Scan overlay */
+  .scan-overlay {
+    @apply absolute inset-0 pointer-events-none;
+  }
+
+  .scan-corner {
+    @apply absolute w-5 h-5;
+  }
+
+  /* Nav */
+  .nav-link {
+    @apply text-brown-muted text-sm font-medium transition-colors duration-200
+           hover:text-green-deep relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 w-0 h-px bg-green-fresh
+           transition-all duration-200;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  /* Freshness indicator dot */
+  .freshness-dot {
+    @apply w-2.5 h-2.5 rounded-full animate-pulse-dot;
+  }
+
+  /* Skeleton loading */
+  .skeleton {
+    @apply bg-gradient-to-r from-cream-dark via-cream to-cream-dark
+           bg-[length:200%_100%] animate-pulse rounded-xl;
+  }
+}
+
+/* ================================
+   SCAN LINE ANIMATION
+================================ */
+.scan-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #4A8C28, transparent);
+  animation: scanLine 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes scanLine {
+  0% { top: 0; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* ================================
+   REVEAL ANIMATIONS
+================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ================================
+   DRAG & DROP
+================================ */
+.drag-over {
+  border-color: var(--green-fresh) !important;
+  background-color: rgba(223,240,200,0.6) !important;
+  transform: scale(1.01);
+}
+
+/* ================================
+   PAGE TRANSITIONS
+================================ */
+.page-enter {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================
+   CAMERA VIEWFINDER
+================================ */
+.viewfinder-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: #4A8C28;
+  border-style: solid;
+  border-width: 0;
+}
+
+.viewfinder-corner.tl {
+  top: 12px; left: 12px;
+  border-top-width: 2.5px; border-left-width: 2.5px;
+  border-radius: 4px 0 0 0;
+}
+.viewfinder-corner.tr {
+  top: 12px; right: 12px;
+  border-top-width: 2.5px; border-right-width: 2.5px;
+  border-radius: 0 4px 0 0;
+}
+.viewfinder-corner.bl {
+  bottom: 12px; left: 12px;
+  border-bottom-width: 2.5px; border-left-width: 2.5px;
+  border-radius: 0 0 0 4px;
+}
+.viewfinder-corner.br {
+  bottom: 12px; right: 12px;
+  border-bottom-width: 2.5px; border-right-width: 2.5px;
+  border-radius: 0 0 4px 0;
+}
+
+/* ================================
+   MISC
+================================ */
+::selection {
+  background: var(--green-pale);
+  color: var(--green-deep);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  cursor: pointer;
+}
